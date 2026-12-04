@@ -3,5 +3,12 @@ this.formOnLoad = function (executionContext) {
     formContext.ui.setFormNotification("Hello world v2", "INFO", "helloWorldMsg");
     if(formContext.getAttribute("fax").getValue()==null){
         formContext.getAttribute("fax").setValue("123-2345");
+        formContext.getControl("fax").addNotification(
+            {
+                messages: ['fax number set to default'],
+                notificationLevel: 'RECOMMENDATION',
+                uniqueID: 'helloWorldMsg-2'
+            }
+        )
     }    
 };
